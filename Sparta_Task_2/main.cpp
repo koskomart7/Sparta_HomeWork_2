@@ -4,6 +4,7 @@
 #include "magician.h"
 #include "thief.h"
 #include "archer.h"
+#include "Monster.h"
 using namespace std;
 
 // 메인 함수

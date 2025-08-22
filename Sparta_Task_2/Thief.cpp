@@ -1,5 +1,7 @@
 #include "Thief.h"
 
+#include "Monster.h"
+
 Thief::Thief(string nickname) : Player(nickname)
 {
     job_name = "도적";
@@ -13,7 +15,36 @@ Thief::Thief(string nickname) : Player(nickname)
 
 void Thief::attack()
 {
-    cout << job_name << " " << nickname << "이(가) 은밀하게 공격합니다!" << endl;
-    cout << "* 백스탭 공격! 치명타 데미지: " << power * 2 << endl;
-    cout << "빠른 속도로 연속 공격을 시도합니다!" << endl;
+    cout << "도적이 공격했다." << endl;
+}
+
+void Thief::attack(Monster* monster)
+{
+    int baseDamage = power - monster->getDefence();
+    if (baseDamage <= 0)
+    {
+        baseDamage = 1;
+    }
+    
+    int damage = baseDamage / 5;
+    if (damage <= 0)
+    {
+        damage = 1;
+    }
+
+    for (int i = 0; i < 5; i++)
+    {
+        cout << nickname << "이(가) " << monster->getName() << "에게 단검으로 " << damage << "의 피해를 입혔다!" << endl;
+    }
+    
+    // 총 데미지는 damage * 5
+    int totalDamage = damage * 5;
+    bool isAlive = monster->setHP(monster->getHP() - totalDamage);
+    
+    if (isAlive) {
+        cout << monster->getName() << "의 남은 HP: " << monster->getHP() << endl;
+    } else {
+        cout << monster->getName() << "의 남은 HP: " << monster->getHP() << endl;
+        cout << nickname << "이(가) 승리했다!" << endl;
+    }
 }

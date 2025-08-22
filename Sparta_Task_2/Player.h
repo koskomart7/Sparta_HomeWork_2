@@ -3,11 +3,14 @@
 #include <string>
 using namespace std;
 
+class Monster;  //전방선언
+
 class Player {
 public:
     Player(string nickname);
 
-    virtual void attack() = 0;  // 반드시 자식 클래스에서 재정의 
+    virtual void attack() = 0;  // 반드시 자식 클래스에서 재정의
+    virtual void attack(Monster* monster) = 0;
     void printPlayerStatus();
 		
     // getter 함수

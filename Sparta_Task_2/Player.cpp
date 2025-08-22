@@ -12,6 +12,7 @@ Player::Player(string nickname)
     this->speed = 10;
 }
 
+
 void Player::printPlayerStatus()
 {
     cout << "------------------------------------" << endl;
